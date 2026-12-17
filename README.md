@@ -145,7 +145,7 @@ Sebelum menjalankan NYAM!, pastikan perangkat sudah memiliki:
 Buka terminal dan jalankan:
 
 ```bash
-git clone https://github.com/USERNAME/nyam-school-canteen.git
+git clone https://github.com/raihanam-7z/nyam-digital-canteen.git
 ```
 
 Masuk ke direktori project:
