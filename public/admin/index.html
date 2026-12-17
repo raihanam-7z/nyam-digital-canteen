@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYAM! Admin | Kelola Akun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-admin-page="akun">
+  <div class="admin-shell">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar__brand">
+          <img src="/img/logo.png" alt="NYAM!">
+          <span class="sidebar__badge">ADMIN</span>
+        </div>
+
+        <nav class="sidebar__nav">
+          <a class="sidebar__link is-active" href="/admin/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Kelola Akun</span>
+          </a>
+          <a class="sidebar__link" href="/admin/laporan.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <button type="button" class="btn-keluar" id="btnAdminLogout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Keluar</span>
+      </button>
+    </aside>
+
+    <!-- Konten Kanan -->
+    <main class="main-content">
+      <div class="topbar-admin">
+        <div>
+          <h1>Kelola Akun</h1>
+          <p id="subtitleTotalAkun">Memuat akun terdaftar · atur peran dan status akses</p>
+        </div>
+
+        <div class="admin-pill">
+          <div class="admin-pill__avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <strong id="adminNamaTopbar">Admin NYAM</strong>
+            <span>Administrator</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="pill-group" id="roleFilterTabs">
+          <button type="button" class="tab-pill is-active" data-role="semua">Semua <span id="cntSemua">0</span></button>
+          <button type="button" class="tab-pill" data-role="pembeli">Pelanggan <span id="cntPembeli">0</span></button>
+          <button type="button" class="tab-pill" data-role="penjual">Pengelola <span id="cntPenjual">0</span></button>
+          <button type="button" class="tab-pill" data-role="admin">Admin <span id="cntAdmin">0</span></button>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchAkunInput" placeholder="Cari nama atau username...">
+        </div>
+
+        <button type="button" class="btn-tambah" id="btnBukaModalTambah">+ Tambah Akun</button>
+      </div>
+
+      <div class="card-panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>PENGGUNA</th>
+                <th>PERAN</th>
+                <th>TERAKHIR MASUK</th>
+                <th>STATUS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="tabelKelolaAkunBody">
+              <tr><td colspan="5" style="text-align:center;color:#64748b;padding:28px;">Memuat data akun...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Tambah / Edit Akun -->
+  <div class="modal-backdrop" id="modalAkun" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalAkunTitle">Tambah Akun Baru</h3>
+        <button type="button" class="modal-close" id="btnTutupModalAkun">&times;</button>
+      </div>
+      <form id="formAkunAdmin">
+        <input type="hidden" id="editUserId">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="fieldNama" required placeholder="Contoh: Dewi Anggraini">
+        </div>
+        <div class="form-group">
+          <label>Email / Username</label>
+          <input type="email" id="fieldEmail" required placeholder="dewi.anggraini@smkn5malang.sch.id">
+        </div>
+        <div class="form-group" id="groupPassword">
+          <label id="labelPassword">Password</label>
+          <input type="password" id="fieldPassword" placeholder="Minimal 6 karakter">
+        </div>
+        <div class="form-group">
+          <label>Peran</label>
+          <select id="fieldRole">
+            <option value="pembeli">Pelanggan (Pembeli)</option>
+            <option value="penjual">Pengelola Kantin</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="btnBatalModalAkun">Batal</button>
+          <button type="submit" class="btn-tambah" style="margin-left:0;">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

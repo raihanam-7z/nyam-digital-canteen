@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYAM! | Pesanan Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pesanan.css">
+</head>
+<body data-page="pesanan">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-basket" viewBox="0 0 31 31"><path d="M5.15112 5.15107H7.24502C7.97517 5.15107 8.33961 5.15107 8.63064 5.31076C8.75063 5.37681 8.85931 5.46158 8.95258 5.56187C9.17794 5.80525 9.26679 6.15939 9.44322 6.86765L9.67759 7.80385C9.80765 8.32411 9.87333 8.58423 9.97377 8.80315C10.1455 9.17672 10.4041 9.50376 10.7281 9.75692C11.052 10.0101 11.4319 10.182 11.8359 10.2583C12.0728 10.3021 12.3407 10.3021 12.8777 10.3021" fill="none" stroke="currentColor" stroke-width="2.44" stroke-linecap="round"/><path d="M23.18 21.892H9.72291C9.53619 21.892 9.44218 21.892 9.37007 21.8843C9.19127 21.8643 9.01863 21.8071 8.86328 21.7164C8.70794 21.6256 8.57333 21.5033 8.46814 21.3574C8.36295 21.2114 8.28951 21.045 8.25256 20.869C8.2156 20.6929 8.21595 20.511 8.25358 20.3351C8.28319 20.2211 8.318 20.1085 8.35789 19.9977C8.42485 19.7994 8.45705 19.7002 8.49439 19.6114C8.67771 19.1723 8.97906 18.7926 9.36503 18.5144C9.751 18.2361 10.2065 18.0703 10.681 18.0351C10.7763 18.0287 10.8819 18.0287 11.0892 18.0287H18.0289" fill="none" stroke="currentColor" stroke-width="2.44" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.7087 18.0287H14.132C12.5661 18.0287 11.7831 18.0287 11.1791 17.6746C10.9245 17.5247 10.6976 17.3322 10.5082 17.1054C10.0575 16.5671 9.92873 15.7944 9.67246 14.2504C9.41105 12.6858 9.28098 11.9028 9.59133 11.3234C9.72044 11.0815 9.89954 10.8699 10.1167 10.7027C10.637 10.3022 11.4303 10.3022 13.0168 10.3022H21.5881C23.4553 10.3022 24.389 10.3022 24.7676 10.9126C25.1449 11.5242 24.7263 12.3587 23.8919 14.0289L23.3163 15.1815C22.6234 16.5671 22.277 17.2599 21.655 17.6437C21.0318 18.0287 20.2578 18.0287 18.7087 18.0287Z" fill="none" stroke="currentColor" stroke-width="2.44" stroke-linecap="round"/><circle cx="21.89" cy="25.75" r="1.3" fill="currentColor"/><circle cx="11.59" cy="25.75" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 25"><path d="M7.0674 19.0911C7.0674 21.2933 9.07826 23.0657 11.5659 23.0657C14.0536 23.0657 16.0644 21.2933 16.0644 19.0911M21.4129 14.5901L21.672 14.9124C21.8916 15.2207 22.0275 15.5841 22.0659 15.9651V16.3841C22.0659 16.8997 22.0659 17.1575 22.0245 17.3831C21.9421 17.7926 21.7463 18.1683 21.4609 18.4641C21.1755 18.7598 20.813 18.9628 20.4178 19.0482C20.2105 19.0911 19.9618 19.0911 19.4539 19.0911H3.65723C3.17006 19.0911 2.93166 19.0911 2.72436 19.0482C2.32458 18.9632 1.95789 18.7578 1.67025 18.4578C1.3826 18.1578 1.1868 17.7765 1.10738 17.3616C1.06592 17.1468 1.06592 16.8997 1.06592 16.3948V15.9866C1.11084 15.4516 1.34751 14.9533 1.72929 14.5901L3.10787 13.011L3.11824 12.9896V9.82061C3.11824 4.98663 6.90156 1.06573 11.5659 1.06573C13.8201 1.06573 15.982 1.99378 17.576 3.64571C19.1699 5.29764 20.0654 7.53814 20.0654 9.87432V12.9896L20.0758 13.011L21.4129 14.5901Z" fill="none" stroke="currentColor" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 25 28"><path d="M12.5 0C10.6582 0 8.89187 0.737498 7.58954 2.05025C6.2872 3.36301 5.55556 5.14348 5.55556 7C5.55556 8.85651 6.2872 10.637 7.58954 11.9497C8.89187 13.2625 10.6582 14 12.5 14C14.3418 14 16.1081 13.2625 17.4105 11.9497C18.7128 10.637 19.4444 8.85651 19.4444 7C19.4444 5.14348 18.7128 3.36301 17.4105 2.05025C16.1081 0.737498 14.3418 0 12.5 0ZM1.38889 28H23.6111C24.375 28 25 27.37 25 26.6V25.2C25 19.796 20.6389 15.4 15.2778 15.4H9.72222C4.36111 15.4 0 19.796 0 25.2V26.6C0 27.37 0.625 28 1.38889 28Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="topbar-wrap">
+    <nav class="topbar">
+      <a class="topbar__logo" href="/user/index.html"><img src="/img/logo.png" alt="NYAM!"></a>
+      <ul class="topbar__links">
+        <li><a href="/user/index.html">Beranda</a></li>
+        <li><a href="/user/menu.html">Menu</a></li>
+        <li><a class="is-active" href="/user/pesanan.html">Pesanan</a></li>
+      </ul>
+      <div class="topbar__search">
+        <span class="search-ico">&#128269;</span>
+        <input type="search" id="navSearchInput" placeholder="Cari menu favorit...">
+      </div>
+      <div class="topbar__actions">
+        <a class="iconbtn" href="/user/checkout.html"><svg class="icon"><use href="#i-basket"/></svg><span class="badge" id="navCartBadge" hidden>0</span></a>
+        <a class="iconbtn" href="/user/notifikasi.html"><svg class="icon"><use href="#i-bell"/></svg><span class="dot" id="navNotifDot" hidden></span></a>
+        <div class="language-switcher" data-language-switcher>
+          <button class="lang" type="button" data-language-toggle>
+            <img class="flag" src="/img/flags/indonesia.svg" alt="" data-language-flag>
+            <span data-language-label>ID</span>
+          </button>
+          <div class="language-menu" data-language-menu hidden>
+            <button class="language-option is-active" type="button" data-set-language="id"><img class="flag" src="/img/flags/indonesia.svg" alt=""><span class="language-option__name">Bahasa Indonesia</span><span>ID</span></button>
+            <button class="language-option" type="button" data-set-language="en"><img class="flag" src="/img/flags/united-kingdom.svg" alt=""><span class="language-option__name">English</span><span>EN</span></button>
+          </div>
+        </div>
+        <div class="user-menu-wrap" id="userMenuWrap">
+          <a class="iconbtn" id="navUserBtn" href="/user/login.html"><svg class="icon"><use href="#i-user"/></svg></a>
+          <div class="user-dropdown" id="userDropdown" hidden>
+            <div class="user-dropdown__name" id="dropdownUserName">Pengguna</div>
+            <div class="user-dropdown__role" id="dropdownUserRole">Pembeli</div>
+            <button type="button" class="user-dropdown__btn" id="btnLogoutUser">Keluar Akun</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <div class="orders-head">
+      <div>
+        <h1>Pesanan Saya</h1>
+        <p>Pantau progres pesananmu secara langsung.</p>
+      </div>
+      <div class="head-pills">
+        <button type="button" class="pill-tab is-active" id="pillTabAktif">Aktif · 0</button>
+        <button type="button" class="pill-tab" id="pillTabRiwayat">Riwayat</button>
+      </div>
+    </div>
+
+    <div class="orders-layout">
+      <div id="pesananAktifContainer">
+        <div class="empty-box">Memuat status pesananmu...</div>
+      </div>
+
+      <aside class="hist-card">
+        <h2>&#128338; Riwayat</h2>
+        <div class="hist-list" id="riwayatPesananList">
+          <div class="text-muted-sm">Memuat riwayat...</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img class="footer__logo" src="/img/logo.png" alt="NYAM!">
+        <p>Pesan makanan favoritmu di kantin sekolah dengan lebih praktis, cepat, dan tanpa antre.</p>
+        <a class="btn-solid" href="/user/menu.html">Lihat Menu Lengkap</a>
+      </div>
+      <div class="footer__col">
+        <h4>Navigasi</h4>
+        <a href="/user/index.html">Beranda</a>
+        <a href="/user/menu.html">Menu</a>
+        <a href="/user/pesanan.html">Pesanan</a>
+        <a href="/user/checkout.html">Keranjang</a>
+      </div>
+      <div class="footer__col">
+        <h4>Bantuan</h4>
+        <a href="#">Cara Memesan</a>
+        <a href="#">Pertanyaan Umum</a>
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+      </div>
+      <div class="footer__col">
+        <h4>Kontak Kantin</h4>
+        <span>Rupiah Canteen</span>
+        <span>Senin – Jumat, 07.00 – 15.00</span>
+        <span>halo@nyam.id</span>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>© 2026 NYAM! Semua hak dilindungi.</span>
+      <span>Good Food, Good Mood</span>
+    </div>
+  </footer>
+
+  <script src="/js/language.js"></script>
+  <script src="/js/user.js"></script>
+</body>
+</html>

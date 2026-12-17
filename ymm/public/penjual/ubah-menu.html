@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Form Menu — NYAM! Pengelola Kantin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="penjual.css" rel="stylesheet">
+</head>
+<body data-page="ubah-menu">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand-wrapper">
+        <img src="../img/logo-nyam.png" alt="nyam!" class="brand-logo-img">
+        <span class="badge-role-pill">PENGELOLA KANTIN</span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="index.html" class="sidebar-link active">
+          <i class="bi bi-box-seam"></i>
+          <span>Kelola Menu</span>
+        </a>
+        <a href="kelola-stok.html" class="sidebar-link">
+          <i class="bi bi-layers"></i>
+          <span>Kelola Stok</span>
+        </a>
+        <a href="kelola-pesanan.html" class="sidebar-link">
+          <i class="bi bi-receipt"></i>
+          <span>Kelola Pesanan</span>
+        </a>
+      </nav>
+    </div>
+
+    <div>
+      <button type="button" id="btnKeluar" class="btn-keluar">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    <!-- Top Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+      <div>
+        <h1 class="page-heading" id="ubahMenuHeading">Tambah Menu</h1>
+        <p class="page-subtext" id="ubahMenuSubtext">Kelola Menu &rsaquo; Menu Baru</p>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn-notif-bell" data-bs-toggle="modal" data-bs-target="#modalNotifikasi" title="Notifikasi">
+          <i class="bi bi-bell"></i>
+          <span class="notif-badge-dot d-none" id="notifBadgeCount">0</span>
+        </button>
+
+        <div class="profile-card">
+          <div class="profile-avatar"><i class="bi bi-person"></i></div>
+          <div class="lh-sm">
+            <div class="fw-bold" id="headerNamaPengguna" style="font-size: 13.5px;">Memuat...</div>
+            <div class="text-muted" id="headerRolePengguna" style="font-size: 11.5px;">Pengelola Kantin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      <!-- Form Left -->
+      <div class="col-12 col-lg-7">
+        <div class="form-card">
+          <form id="formUbahMenu">
+            <div class="mb-3">
+              <label class="form-label-nyam">Nama menu</label>
+              <input type="text" id="inputNama" name="nama_produk" class="input-nyam" placeholder="Contoh: Nasi Pecel" required>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-4">
+                <label class="form-label-nyam">Kategori</label>
+                <select id="selectKategori" name="id_kategori" class="form-select input-nyam">
+                  <option value="">Memuat kategori...</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-4">
+                <label class="form-label-nyam">Harga (Rp)</label>
+                <input type="number" id="inputHarga" name="harga" class="input-nyam" min="0" placeholder="12000" required>
+              </div>
+              <div class="col-12 col-sm-4">
+                <label class="form-label-nyam">Stok awal</label>
+                <input type="number" id="inputStok" name="stok" class="input-nyam" min="0" value="10" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label-nyam">Estimasi kalori (kkal)</label>
+                <input type="number" id="inputKalori" name="kalori" class="input-nyam" min="0" value="450" placeholder="Contoh: 450">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label-nyam">Estimasi waktu saji</label>
+                <input type="text" id="inputWaktuSaji" name="waktu_saji" class="input-nyam" value="10-15 Menit" placeholder="Contoh: 10-15 Menit">
+              </div>
+            </div>
+
+            <div class="toggle-row-box mb-3">
+              <span class="fw-bold" style="font-size: 13.5px;">Tampilkan di menu</span>
+              <div class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" id="checkTampilMenu" checked>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label-nyam">Deskripsi singkat</label>
+              <textarea id="inputDesc" name="deskripsi" class="input-nyam" rows="3" placeholder="Contoh: Gurih &bull; Segar &bull; Bumbu Kacang"></textarea>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label-nyam">Foto menu</label>
+              <label class="upload-drop-box w-100">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="" id="uploadPreviewThumb" alt="Preview foto" class="upload-preview-thumb">
+                  <div>
+                    <div class="fw-bold" id="uploadFileName" style="font-size: 13.5px;">Pilih foto menu (JPG, PNG, WEBP)</div>
+                    <div class="text-muted" style="font-size: 12px;">Klik kotak ini untuk memilih atau mengganti foto (maks. 5MB)</div>
+                  </div>
+                </div>
+                <span class="btn-upload-icon"><i class="bi bi-upload"></i></span>
+                <input type="file" id="inputFotoMenu" name="gambar" class="d-none" accept="image/jpeg,image/png,image/webp">
+              </label>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2">
+              <div class="d-flex align-items-center gap-2">
+                <button type="submit" id="btnSimpanMenu" class="btn-simpan-primary">Simpan Menu</button>
+                <a href="index.html" class="btn-batal-outline">Batal</a>
+              </div>
+
+              <button type="button" id="btnHapusMenuForm" class="btn-hapus-link d-none">
+                <i class="bi bi-trash"></i> Hapus menu
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Preview Right -->
+      <div class="col-12 col-lg-5">
+        <div class="preview-heading">PRATINJAU KARTU MENU</div>
+        <div class="preview-card-box">
+          <img src="" id="prevCardImg" alt="Pratinjau Menu" class="preview-card-img">
+          <div class="px-2">
+            <div id="prevTitle" class="preview-title">Nama Menu</div>
+            <div id="prevDesc" class="preview-desc">Deskripsi singkat menu tampil di sini</div>
+            <div class="d-flex align-items-center gap-2 text-muted small mt-2">
+              <span><i class="bi bi-fire text-danger"></i> <strong id="prevKalori">450</strong> kkal</span>
+              <span>&bull;</span>
+              <span><i class="bi bi-clock"></i> <strong id="prevWaktuSaji">10-15 Menit</strong></span>
+            </div>
+            <div id="prevPrice" class="preview-price mt-2">Rp0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Notifikasi -->
+  <div class="modal fade modal-nyam" id="modalNotifikasi" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Notifikasi</h5>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-semibold" onclick="NYAM_PENJUAL.tandaiSemuaNotifDibaca()">Tandai semua dibaca</button>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+          <div id="notifListContainer">
+            <div class="text-center text-muted py-4 small">Memuat notifikasi...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="penjual.js"></script>
+  <script>
+    (() => {
+      const kaloriInput = document.getElementById('inputKalori');
+      const waktuInput = document.getElementById('inputWaktuSaji');
+      const prevKalori = document.getElementById('prevKalori');
+      const prevWaktu = document.getElementById('prevWaktuSaji');
+
+      kaloriInput?.addEventListener('input', () => {
+        if (prevKalori) prevKalori.textContent = kaloriInput.value || '450';
+      });
+      waktuInput?.addEventListener('input', () => {
+        if (prevWaktu) prevWaktu.textContent = waktuInput.value || '10-15 Menit';
+      });
+
+      // Jika form memakai FormData manual tanpa menyertakan name="kalori" / "waktu_saji"
+      const form = document.getElementById('formUbahMenu');
+      form?.addEventListener('submit', () => {
+        if (kaloriInput && !kaloriInput.value) kaloriInput.value = '450';
+        if (waktuInput && !waktuInput.value) waktuInput.value = '10-15 Menit';
+      });
+    })();
+  </script>
+</body>
+</html>

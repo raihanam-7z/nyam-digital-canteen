@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYAM! Admin | Laporan Tidak Membayar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-admin-page="laporan">
+  <div class="admin-shell">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar__brand">
+          <img src="/img/logo.png" alt="NYAM!">
+          <span class="sidebar__badge">ADMIN</span>
+        </div>
+
+        <nav class="sidebar__nav">
+          <a class="sidebar__link" href="/admin/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Kelola Akun</span>
+          </a>
+          <a class="sidebar__link is-active" href="/admin/laporan.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <button type="button" class="btn-keluar" id="btnAdminLogout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Keluar</span>
+      </button>
+    </aside>
+
+    <!-- Konten Kanan -->
+    <main class="main-content">
+      <div class="topbar-admin">
+        <div>
+          <h1>Laporan</h1>
+          <p>Akun yang tidak membayar atau tidak mengambil pesanan</p>
+        </div>
+
+        <div class="admin-pill">
+          <div class="admin-pill__avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <strong id="adminNamaTopbar">Admin NYAM</strong>
+            <span>Administrator</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-toolbar">
+        <div class="pill-group">
+          <button type="button" class="tab-pill is-active">Tidak Membayar</button>
+        </div>
+
+        <div class="pill-group" id="periodeFilterTabs">
+          <button type="button" class="tab-pill" data-periode="hari">Hari ini</button>
+          <button type="button" class="tab-pill is-active" data-periode="minggu">Minggu ini</button>
+          <button type="button" class="tab-pill" data-periode="bulan">Bulan ini</button>
+        </div>
+      </div>
+
+      <!-- 4 Kartu KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-head"><span class="dot-ind dot-red"></span>Pesanan tidak dibayar</div>
+          <strong id="kpiPesananTidakDibayar">0</strong>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span class="dot-ind dot-yellow"></span>Akun terkait</div>
+          <strong id="kpiAkunTerkait">0</strong>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span class="dot-ind dot-blue"></span>Nilai tidak terbayar</div>
+          <strong id="kpiNilaiTidakTerbayar">Rp0</strong>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span class="dot-ind dot-navy"></span>Akun dinonaktifkan</div>
+          <strong id="kpiAkunNonaktif">0</strong>
+        </div>
+      </div>
+
+      <!-- Tabel Akun Bermasalah -->
+      <div class="card-panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>AKUN</th>
+                <th>PESANAN BERMASALAH</th>
+                <th>NILAI</th>
+                <th>KEJADIAN</th>
+                <th>STATUS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="tabelLaporanBermasalahBody">
+              <tr><td colspan="6" style="text-align:center;color:#64748b;padding:28px;">Memuat laporan pelanggaran...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rule-banner">
+        Contoh aturan: pesanan yang tidak dibayar atau tidak diambil dihitung sebagai satu kejadian. Setelah 3 kejadian, akun dapat dinonaktifkan oleh admin.
+      </div>
+    </main>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
