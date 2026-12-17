@@ -1,144 +1,154 @@
 # 🍜 NYAM! — Digital School Canteen
 
-**NYAM!** adalah aplikasi kantin digital berbasis website yang dirancang untuk mempermudah proses pemesanan makanan dan minuman di lingkungan sekolah.
+> A modern digital canteen platform designed to make school food ordering easier, faster, and more convenient.
 
-Melalui NYAM!, siswa dapat melihat menu makanan, memilih produk, dan melakukan pemesanan secara online. Penjual dapat mengelola produk serta pesanan melalui dashboard khusus penjual.
+**NYAM!** adalah aplikasi kantin digital berbasis website yang dikembangkan untuk mempermudah proses pemesanan makanan dan minuman di lingkungan sekolah.
 
-Project ini dikembangkan sebagai project pembelajaran dan penerapan kompetensi di bidang Pengembangan Perangkat Lunak dan Gim (PPLG).
+Melalui NYAM!, siswa dapat melihat menu, memilih produk, dan melakukan pemesanan secara online. Penjual juga dapat mengelola produk dan pesanan melalui sistem digital.
+
+Project ini dikembangkan sebagai project pembelajaran bidang Pengembangan Perangkat Lunak dan Gim (PPLG).
 
 ---
 
-## 📌 Tentang Project
+## 📌 Project Information
 
-| Informasi         | Keterangan                         |
-| ----------------- | ---------------------------------- |
-| Nama aplikasi     | NYAM!                              |
-| Jenis aplikasi    | Digital School Canteen             |
-| Platform          | Website                            |
-| Target pengguna   | Siswa, penjual, administrator      |
-| Lokasi penggunaan | Kantin sekolah                     |
-| Database          | MySQL                              |
-| Backend           | Node.js + Express.js               |
-| Frontend          | HTML, CSS, JavaScript, Bootstrap 5 |
-| Status            | Dalam pengembangan                 |
+| Informasi | Keterangan |
+|---|---|
+| Project Name | NYAM! |
+| Project Type | Digital School Canteen |
+| Platform | Website |
+| Target Users | Siswa, Penjual, Administrator |
+| Database | MySQL |
+| Frontend | HTML, CSS, JavaScript, Bootstrap 5 |
+| Backend | Node.js, Express.js |
+| Database Management | XAMPP |
+| Repository | nyam-digital-canteen |
+| Development Status | In Development |
 
-### 🎯 Tujuan
+---
+
+## 🎯 Project Background
+
+Proses pemesanan makanan di kantin sekolah umumnya masih dilakukan secara langsung. Hal tersebut dapat membuat proses pemesanan kurang praktis, terutama ketika kantin sedang ramai.
+
+NYAM! dikembangkan sebagai solusi digital untuk membantu proses pemesanan dan pengelolaan kantin sekolah.
+
+### Tujuan Project
 
 1. Mempermudah siswa dalam memesan makanan dan minuman.
-2. Memudahkan penjual dalam mengelola menu kantin.
-3. Membantu pengelolaan pesanan secara digital.
-4. Mengurangi proses pemesanan secara manual.
-5. Menciptakan pengalaman kantin sekolah yang lebih praktis dan modern.
+2. Membantu penjual mengelola produk dan pesanan.
+3. Mendukung digitalisasi kegiatan kantin sekolah.
+4. Menyediakan sistem pemesanan yang praktis dan mudah digunakan.
+5. Membantu pengelolaan informasi produk secara terpusat.
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Main Features
 
-### 👨‍🎓 Pembeli
+### 👨‍🎓 Buyer (Pembeli)
 
-- Registrasi akun dan login.
-- Melihat daftar makanan dan minuman.
-- Melihat detail produk.
+- Registrasi dan login akun.
+- Melihat daftar produk makanan dan minuman.
+- Melihat informasi detail produk.
 - Menambahkan produk ke keranjang.
-- Mengelola jumlah pesanan.
+- Mengatur jumlah pesanan.
 - Melakukan pemesanan.
 - Melihat riwayat pesanan.
 - Mengelola profil pengguna.
 
-### 🧑‍🍳 Penjual
+### 🧑‍🍳 Seller (Penjual)
 
 - Dashboard pengelolaan kantin.
-- Mengelola daftar produk.
+- Melihat dan mengelola produk.
 - Menambahkan produk baru.
 - Mengedit informasi produk.
 - Menghapus produk.
 - Mengelola gambar produk.
 - Mengatur ketersediaan produk.
-- Mengelola pesanan pembeli.
+- Mengelola pesanan.
 
 ### ⚙️ Administrator
 
-- Pengelolaan sistem.
 - Pengelolaan akun pengguna.
-- Pengawasan data dan aktivitas aplikasi.
+- Pengelolaan sistem.
+- Pengawasan aktivitas aplikasi.
 
-*Ketersediaan setiap fitur mengikuti perkembangan implementasi project.*
-
----
-
-## 🛠️ Teknologi yang Digunakan
-
-| Teknologi    | Kegunaan                                |
-| ------------ | --------------------------------------- |
-| HTML5        | Struktur halaman website                |
-| CSS3         | Mengatur tampilan website               |
-| JavaScript   | Interaksi dan logika frontend           |
-| Bootstrap 5  | Framework antarmuka                     |
-| Node.js      | Runtime backend                         |
-| Express.js   | Framework REST API                      |
-| MySQL        | Relational database                     |
-| XAMPP        | Menjalankan MySQL lokal                 |
-| JWT          | Autentikasi pengguna                    |
-| Git & GitHub | Version control dan penyimpanan project |
+*Ketersediaan fitur mengikuti implementasi dan pengembangan aplikasi.*
 
 ---
 
-## 📂 Struktur Project
+## 🛠️ Technologies
 
-Contoh struktur direktori project:
+| Technology | Description |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Website styling |
+| JavaScript | Frontend interaction |
+| Bootstrap 5 | Frontend framework |
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| MySQL | Relational database |
+| XAMPP | Local database server |
+| JSON Web Token | User authentication |
+| Git | Version control |
+| GitHub | Source code repository |
+
+---
+
+## 📂 Project Structure
 
 ```text
-NYAM/
+nyam-digital-canteen/
+│
+├── config/
+│   └── Database configuration
+│
+├── controllers/
+│   └── Application controllers
 │
 ├── database/
-│   └── nyam.sql
+│   └── nyam_db.sql
+│
+├── middleware/
+│   └── Authentication middleware
 │
 ├── public/
 │   ├── css/
 │   ├── js/
-│   ├── img/
-│   │
-│   ├── login.html
-│   ├── register.html
-│   └── ...
+│   └── img/
 │
 ├── routes/
 │   ├── auth.js
 │   ├── profil.js
 │   └── produk.js
 │
-├── middleware/
-│
-├── config/
-│
-├── controllers/
-│
-├── .env.example
 ├── .gitignore
+├── app.js
 ├── package.json
 ├── package-lock.json
-├── server.js
 └── README.md
 ```
 
-*Catatan: Struktur di atas merupakan gambaran direktori. Nama folder dan file dapat menyesuaikan struktur project sebenarnya.*
+*Struktur direktori dapat berkembang mengikuti proses pengembangan project.*
 
 ---
 
-## 💻 Persyaratan Sistem
+## 💻 System Requirements
 
-Sebelum menjalankan NYAM!, pastikan perangkat sudah memiliki:
+Pastikan perangkat sudah memiliki beberapa aplikasi berikut:
 
 - Node.js
-- npm (Node Package Manager)
+- npm
 - XAMPP
 - MySQL
 - Git
-- Web browser
+- Web Browser
 
 ---
 
-## 🚀 Instalasi dan Cara Menjalankan
+## 🚀 Installation & Setup
+
+Ikuti langkah-langkah berikut untuk menjalankan NYAM! di komputer lokal.
 
 ### 1. Clone Repository
 
@@ -151,10 +161,8 @@ git clone https://github.com/raihanam-7z/nyam-digital-canteen.git
 Masuk ke direktori project:
 
 ```bash
-cd nyam-school-canteen
+cd nyam-digital-canteen
 ```
-
-Ganti `USERNAME` dengan username GitHub pemilik repository.
 
 ### 2. Install Dependencies
 
@@ -164,14 +172,14 @@ Jalankan perintah:
 npm install
 ```
 
-Perintah tersebut akan menginstal seluruh dependencies yang dibutuhkan berdasarkan `package.json`.
+Perintah tersebut akan menginstal seluruh dependencies yang diperlukan oleh aplikasi.
 
-### 3. Menjalankan MySQL melalui XAMPP
+### 3. Start MySQL with XAMPP
 
 1. Buka XAMPP Control Panel.
 2. Jalankan service MySQL.
 3. Pastikan MySQL berjalan dengan normal.
-4. Buka phpMyAdmin melalui browser:
+4. Buka phpMyAdmin melalui browser.
 
 ```text
 http://localhost/phpmyadmin
@@ -179,27 +187,27 @@ http://localhost/phpmyadmin
 
 ### 4. Import Database
 
-Database NYAM! disediakan dalam format SQL.
+NYAM! menggunakan MySQL sebagai sistem penyimpanan data.
 
-Lokasi file:
+File database tersedia di:
 
 ```text
-database/nyam.sql
+database/nyam_db.sql
 ```
 
-Cara import:
+Langkah import database:
 
 1. Buka phpMyAdmin.
 2. Buat database baru dengan nama `nyam`.
-3. Pilih database `nyam`.
-4. Masuk ke tab **Import**.
-5. Pilih file `nyam.sql`.
+3. Klik database `nyam`.
+4. Pilih tab **Import**.
+5. Pilih file `nyam_db.sql`.
 6. Klik **Import** atau **Go**.
-7. Tunggu sampai proses import selesai.
+7. Tunggu hingga proses import selesai.
 
-Setelah berhasil, tabel-tabel database NYAM! akan tersedia di MySQL.
+Pastikan nama database sesuai dengan konfigurasi pada file environment aplikasi.
 
-### 5. Konfigurasi Environment
+### 5. Environment Configuration
 
 Buat file `.env` di direktori utama project.
 
@@ -213,146 +221,141 @@ DB_USER=root
 DB_PASSWORD=
 DB_NAME=nyam
 
-JWT_SECRET=ganti_dengan_secret_anda
+JWT_SECRET=your_secret_key
 ```
 
 Keterangan:
 
-| Variabel    | Fungsi              |
-| ----------- | ------------------- |
-| PORT        | Port server Express |
-| DB_HOST     | Host database MySQL |
-| DB_USER     | Username MySQL      |
-| DB_PASSWORD | Password MySQL      |
-| DB_NAME     | Nama database       |
-| JWT_SECRET  | Secret untuk JWT    |
+| Variable | Description |
+|---|---|
+| PORT | Port untuk menjalankan server |
+| DB_HOST | Host database |
+| DB_USER | Username MySQL |
+| DB_PASSWORD | Password MySQL |
+| DB_NAME | Nama database |
+| JWT_SECRET | Secret key untuk JWT |
 
-Sesuaikan nilai konfigurasi dengan pengaturan MySQL di komputer masing-masing.
+Sesuaikan konfigurasi tersebut dengan pengaturan database dan nama variabel yang digunakan pada source code.
 
-**Penting:** Nama variabel harus sesuai dengan konfigurasi database dan autentikasi yang digunakan di source code project. File `.env` tidak boleh diunggah ke GitHub.
+**Security Notice:** Jangan pernah mengunggah file `.env` ke repository GitHub karena dapat berisi informasi sensitif.
 
-### 6. Menjalankan Backend
+### 6. Run the Application
 
-Jalankan:
+Jalankan backend menggunakan:
 
 ```bash
 npm run dev
 ```
 
-Jika berhasil, server backend akan berjalan dan siap menerima request API.
+Jika server berhasil dijalankan, backend NYAM! siap menerima request API.
 
-Buka alamat berikut untuk menguji server:
+Buka browser dan akses:
 
 ```text
 http://localhost:3000
 ```
 
-Port dapat disesuaikan dengan konfigurasi project.
+Port dapat disesuaikan dengan konfigurasi aplikasi.
 
 ---
 
-## 🗄️ Database
+## 🗄️ Database Information
 
-NYAM! menggunakan MySQL sebagai sistem manajemen basis data.
+NYAM! menggunakan MySQL untuk menyimpan data aplikasi.
 
-Database digunakan untuk menyimpan informasi pengguna, produk, pesanan, dan data lain yang diperlukan aplikasi.
+| Information | Value |
+|---|---|
+| Database Management System | MySQL |
+| Database Name | nyam |
+| Database File | nyam_db.sql |
+| Local Server | XAMPP |
+| Database Interface | phpMyAdmin |
 
-**Nama database:**
+Database digunakan untuk menyimpan informasi seperti:
 
-```text
-nyam
-```
+- Data pengguna.
+- Informasi produk.
+- Informasi pesanan.
+- Data lain yang diperlukan aplikasi.
 
-**File database:**
+Database SQL disertakan dalam repository agar developer dapat melakukan instalasi database secara lokal.
 
-```text
-database/nyam.sql
-```
-
-Database disediakan agar developer lain dapat mengimpor struktur tabel dan data contoh untuk menjalankan project secara lokal.
+Gunakan data dummy saat membagikan database. Jangan sertakan password atau informasi pribadi pengguna.
 
 ---
 
-## 🔐 Sistem Keamanan
+## 🔐 Security & Authentication
 
-Project NYAM! menerapkan beberapa mekanisme keamanan backend, antara lain:
+Backend NYAM! menerapkan beberapa mekanisme keamanan:
 
-- Autentikasi pengguna.
+- User authentication.
 - JSON Web Token (JWT).
-- Middleware verifikasi token.
-- Pembatasan akses berdasarkan role.
-- Validasi akses pada fitur pengelolaan produk.
-- Penggunaan environment variables untuk konfigurasi sensitif.
+- Token verification middleware.
+- Role-based access control.
+- Pembatasan akses endpoint berdasarkan role.
+- Penggunaan environment variables.
 
-Role pengguna yang diterapkan:
+### User Roles
 
-| Role    | Hak Akses                              |
-| ------- | -------------------------------------- |
+| Role | Access |
+|---|---|
 | Pembeli | Melihat produk dan melakukan pemesanan |
-| Penjual | Mengelola produk dan pesanan           |
-| Admin   | Mengelola sistem                       |
+| Penjual | Mengelola produk dan pesanan |
+| Admin | Mengelola sistem |
 
 ---
 
 ## 🔌 Backend API
 
-Backend menggunakan REST API dengan Express.js.
+NYAM! menggunakan REST API dengan Express.js untuk menghubungkan frontend dan database.
 
-Beberapa kelompok API yang dikembangkan:
+Beberapa kelompok endpoint yang tersedia:
 
-| Endpoint            | Fungsi                     |
-| ------------------- | -------------------------- |
-| `/api/auth`         | Autentikasi pengguna       |
-| `/api/profil`       | Pengelolaan profil         |
-| `/api/produk`       | Pengelolaan produk         |
+| Endpoint | Description |
+|---|---|
+| `/api/auth` | Autentikasi pengguna |
+| `/api/profil` | Pengelolaan profil |
+| `/api/profil/saya` | Mengakses profil pengguna yang login |
+| `/api/produk` | Pengelolaan produk |
 | `/api/tes-database` | Pengujian koneksi database |
 
-Endpoint merupakan kelompok route. Detail HTTP method dan sub-route mengikuti implementasi pada source code.
+Endpoint di atas merupakan kelompok route. Detail HTTP method dan sub-route mengikuti implementasi pada source code.
 
 ---
 
-## 🌐 Konsep Aplikasi
+## 📸 Application Preview
 
-NYAM! mengusung konsep kantin digital dengan tampilan yang sederhana, modern, dan mudah digunakan.
-
-Fokus utama aplikasi adalah memberikan pengalaman pemesanan makanan yang praktis untuk siswa serta menyediakan sistem pengelolaan menu bagi penjual kantin.
+Screenshot aplikasi NYAM! akan ditampilkan pada bagian ini.
 
 ---
 
-## 📸 Preview Project
+## 📋 Development Progress
 
-Screenshot tampilan aplikasi akan ditambahkan di bagian ini.
-
----
-
-## 📋 Status Pengembangan
-
-NYAM! dikembangkan secara bertahap.
-
-Beberapa bagian yang menjadi fokus pengembangan:
-
-- [x] Backend Express.js berjalan.
-- [x] Koneksi database MySQL.
-- [x] Autentikasi pengguna.
-- [x] JWT Authentication.
-- [x] Middleware verifikasi token.
-- [x] API profil pengguna.
-- [x] Pengelolaan produk melalui API.
-- [ ] Penyelesaian integrasi seluruh frontend dan backend.
-- [ ] Pengujian seluruh alur pemesanan.
-- [ ] Penyempurnaan sistem pembayaran.
-- [ ] Pengujian aplikasi secara menyeluruh.
+| Development | Status |
+|---|---|
+| Express.js Backend | Completed |
+| MySQL Database Connection | Completed |
+| User Authentication | Implemented |
+| JWT Authentication | Implemented |
+| Token Verification Middleware | Implemented |
+| User Profile API | Implemented |
+| Product API | Implemented |
+| Frontend Integration | In Progress |
+| Complete Order Flow Testing | In Progress |
+| Payment System | In Development |
+| Application Testing | In Progress |
 
 ---
 
-## ⚠️ Catatan Penting
+## ⚠️ Important Notes
 
-1. Pastikan MySQL sudah berjalan sebelum menjalankan backend.
-2. Import database sebelum menggunakan fitur yang membutuhkan data.
-3. Jangan mengunggah file `.env` ke repository.
-4. Jangan mengunggah password atau informasi pribadi pengguna.
-5. Gunakan data contoh atau data dummy pada database yang dibagikan.
-6. Sesuaikan konfigurasi database dengan perangkat masing-masing.
+1. Pastikan Node.js dan npm sudah terpasang.
+2. Jalankan MySQL melalui XAMPP sebelum menggunakan aplikasi.
+3. Import database sebelum menjalankan fitur yang membutuhkan data.
+4. Jalankan `npm install` sebelum memulai backend.
+5. Pastikan konfigurasi `.env` sudah sesuai.
+6. Jangan mengunggah file `.env` dan folder `node_modules`.
+7. Gunakan data dummy untuk database yang dibagikan secara publik.
 
 ---
 
@@ -360,18 +363,22 @@ Beberapa bagian yang menjadi fokus pengembangan:
 
 **NYAM! — Digital School Canteen**
 
-Dikembangkan sebagai project pembelajaran bidang Pengembangan Perangkat Lunak dan Gim (PPLG).
+Developed as a learning project in Software Engineering and Game Development (PPLG).
 
-**Repository:** `nyam-school-canteen`
+**GitHub Repository:**
+
+https://github.com/raihanam-7z/nyam-digital-canteen
 
 ---
 
 ## 📄 License
 
-Belum menggunakan lisensi open-source khusus. Seluruh source code merupakan bagian dari project pembelajaran NYAM!.
+This project is developed for educational purposes. No open-source license has currently been assigned.
 
 ---
 
 <p align="center">
+  <strong>NYAM!</strong>
+  <br>
   Made with ❤️ for a better school canteen experience.
 </p>
