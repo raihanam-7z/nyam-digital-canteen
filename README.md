@@ -372,6 +372,6 @@ Belum menggunakan lisensi open-source khusus. Seluruh source code merupakan bagi
 
 ---
 
-\<p align="center">
-&#x20; Made with ❤️ for a better school canteen experience.
-\</p>
+<p align="center">
+  Made with ❤️ for a better school canteen experience.
+</p>
